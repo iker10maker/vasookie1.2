@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vasookie – Vaso de Galleta Comestible</title>
+  <meta name="description" content="Vaso comestible de galleta chocolate chip. Ideal para leche, café, shots o postres. Hecho artesanal en México. ¡Come el vaso!">
+  
+  <style>
+    :root {
+      --marrón-galleta: #8B4513;
+      --marrón-claro: #A0522D;
+      --crema: #FFF8E7;
+      --chocolate: #3C2F2F;
+      --accent: #E67E22;
+      --green-ok: #28a745;
+      --red: #dc3545;
+      --gray: #555;
+      --light: #f8f9fa;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--crema);
+      color: var(--chocolate);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--marrón-galleta);
+      text-decoration: none;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--red);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 5%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--crema) 0%, #ffe8cc 100%);
+      border-radius: 16px;
+      padding: 4rem 5%;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      color: var(--marrón-galleta);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: var(--gray);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .product-image {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(139,69,19,0.12);
+      transition: transform 0.3s;
+    }
+
+    .product-image:hover {
+      transform: scale(1.02);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .product-info h1 {
+      font-size: 2.6rem;
+      color: var(--marrón-galleta);
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #b12704;
+      margin: 1rem 0;
+    }
+
+    .old-price {
+      font-size: 1.6rem;
+      color: #777;
+      text-decoration: line-through;
+      margin-left: 1rem;
+    }
+
+    .benefits {
+      margin: 2rem 0;
+      font-size: 1.1rem;
+    }
+
+    .benefits li {
+      margin: 0.8rem 0;
+      padding-left: 1.8rem;
+      position: relative;
+    }
+
+    .benefits li::before {
+      content: "✓ ";
+      color: var(--green-ok);
+      position: absolute;
+      left: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1.1rem 2.4rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      width: 100%;
+      margin: 1rem 0;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: black;
+    }
+
+    .btn-add:hover { background: #d35400; }
+
+    .btn-buy {
+      background: #3483fa;
+      color: white;
+    }
+
+    .btn-buy:hover { background: #2968c8; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 16px;
+      padding: 2rem;
+      max-height: 95vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .close:hover { color: #333; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .total {
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-align: right;
+      margin: 1.5rem 0;
+      color: var(--marrón-galleta);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero {
+        padding: 3rem 5%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.6rem; }
+      .price { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="#" class="logo">empresa de vasos de galleta 100% comestible</a>
+    <div class="cart-icon" id="cartIcon"> <span class="cart-count" id="cartCount">0</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Vasookie</h1>
+    <p class="subtitle">Galleta chocolate chip suave por dentro, crujiente por fuera. Sirve leche, café, macha o helado 
+      y recuerda Después de beber siempre hay que comer </p>
+  </section>
+
+  <div class="product-grid">
+    <div class="product-image">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwxTUNSK1Z4v3UOlkUqf8x8QTbTcNO1uDggw&s" 
+           alt="">
+    </div>
+
+<div class="product-info">
+  <h1>Vaso de Galleta Chocolate Chip</h1>
+  
+  <div>
+    <span class="price">$59 MXN</span>
+    <span class="old-price"></span>
+  </div>
+  <p style="color: var(--green-ok); font-weight: bold; font-size: 1.3rem; margin: 1rem 0;">
+    
+  </p>
+
+  <ul class="benefits">
+    <li>100% comestible – cero desperdicio</li>
+    <li>Hecho artesanalmente en México</li>
+    <li>Resiste leche caliente y fría varios minutos</li>
+    <li>Perfecto para café, latte y helado</li>
+    <li>Por cada compra, el 10% se ira a refugios de mascotas</li>
+  </ul>
+
+  <button class="btn btn-add" id="addToCart">Agregar al carrito</button>
+  <button class="btn btn-buy" id="buyNow">Comprar ahora</button>
+</div>  </div>
+</main>
+
+<!-- Modal Carrito / Checkout -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">×</span>
+    <h2>Tu Carrito</h2>
+    
+<div id="cartItems">
+  <p style="text-align:center; color:#777; padding: 4rem 0;">Tu carrito está vacío</p>
+</div>
+
+<div id="checkoutForm" style="display:none;">
+  <h3>Datos de envío</h3>
+  
+  <div style="margin:1.5rem 0;">
+    <label>Nombre completo</label>
+    <input type="text" id="nombre" placeholder="Juan Pérez" required>
+  </div>
+  
+  <div style="margin:1.5rem 0;">
+    <label>Dirección completa</label>
+    <input type="text" id="direccion" placeholder="Calle, número, colonia, CP, ciudad, estado" required>
+  </div>
+  
+  <div style="margin:1.5rem 0;">
+    <label>WhatsApp / Teléfono</label>
+    <input type="tel" id="telefono" placeholder="81 1234 5678" required>
+  </div>
+
+  <div style="margin:2.5rem 0;">
+    <h3>Método de pago</h3>
+    <div style="display:grid; gap:1rem; margin-top:1rem;">
+      <label style="padding:1rem; border:2px solid #ddd; border-radius:12px; cursor:pointer;">
+        <input type="radio" name="metodoPago" value="SPEI"> Transferencia SPEI
+      </label>
+      <label style="padding:1rem; border:2px solid #ddd; border-radius:12px; cursor:pointer;">
+        <input type="radio" name="metodoPago" value="OXXO"> Pago en OXXO
+      </label>
+      <label style="padding:1rem; border:2px solid #ddd; border-radius:12px; cursor:pointer;">
+        <input type="radio" name="metodoPago" value="Tarjeta"> Tarjeta (crédito/débito)
+      </label>
+    </div>
+  </div>
+
+  <button class="btn btn-buy" id="finalizarCompra" style="opacity:0.5; cursor:not-allowed;" disabled>
+    Confirmar compra
+  </button>
+</div>  </div>
+</div>
+
+<script>
+  let cart = [];
+  const product = {
+    name: "Vaso de Galleta Chocolate Chip",
+    price: 89,
+    image: "https://princesspinkygirl.com/wp-content/uploads/2021/11/Chocolate-Chip-Cookie-Shooters-26.jpg"
+  };
+
+  const cartIcon = document.getElementById('cartIcon');
+  const cartCount = document.getElementById('cartCount');
+  const cartModal = document.getElementById('cartModal');
+  const closeModal = document.getElementById('closeModal');
+  const cartItemsDiv = document.getElementById('cartItems');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const finalizarBtn = document.getElementById('finalizarCompra');
+
+  function updateCart() {
+    cartCount.textContent = cart.length;
+
+    if (cart.length === 0) {
+      cartItemsDiv.innerHTML = '<p style="text-align:center; color:#777; padding:4rem 0;">Tu carrito está vacío</p>';
+      checkoutForm.style.display = 'none';
+      return;
+    }
+
+    let html = '<table><tr><th>Producto</th><th>Precio</th></tr>';
+    let total = 0;
+    cart.forEach(item => {
+      html += `<tr><td>${item.name}</td><td>$${item.price} MXN</td></tr>`;
+      total += item.price;
+    });
+    html += '</table>';
+    html += `<div class="total">Total: $${total} MXN</div>`;
+    cartItemsDiv.innerHTML = html;
+    checkoutForm.style.display = 'block';
+    checkForm();
+  }
+
+  function checkForm() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const direccion = document.getElementById('direccion').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const metodo = document.querySelector('input[name="metodoPago"]:checked');
+
+    if (nombre && direccion && telefono && metodo) {
+      finalizarBtn.disabled = false;
+      finalizarBtn.style.opacity = '1';
+      finalizarBtn.style.cursor = 'pointer';
+    } else {
+      finalizarBtn.disabled = true;
+      finalizarBtn.style.opacity = '0.5';
+      finalizarBtn.style.cursor = 'not-allowed';
+    }
+  }
+
+  ['nombre','direccion','telefono'].forEach(id => {
+    document.getElementById(id).addEventListener('input', checkForm);
+  });
+
+  document.querySelectorAll('input[name="metodoPago"]').forEach(radio => {
+    radio.addEventListener('change', checkForm);
+  });
+
+  document.getElementById('addToCart').addEventListener('click', () => {
+    cart.push({ ...product });
+    updateCart();
+    alert('¡Agregado al carrito! ');
+  });
+
+  document.getElementById('buyNow').addEventListener('click', () => {
+    cart = [{ ...product }];
+    updateCart();
+    cartModal.style.display = 'flex';
+  });
+
+  cartIcon.addEventListener('click', () => {
+    updateCart();
+    cartModal.style.display = 'flex';
+  });
+
+  closeModal.addEventListener('click', () => cartModal.style.display = 'none');
+  window.addEventListener('click', e => {
+    if (e.target === cartModal) cartModal.style.display = 'none';
+  });
+
+  finalizarBtn.addEventListener('click', () => {
+    if (finalizarBtn.disabled) return;
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const direccion = document.getElementById('direccion').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const metodo = document.querySelector('input[name="metodoPago"]:checked').value;
+
+    alert(`¡Compra confirmada! \n\nNombre: ${nombre}\nDirección: ${direccion}\nWhatsApp: ${telefono}\nMétodo: ${metodo}\nTotal: $${cart.reduce((sum, p) => sum + p.price, 0)} MXN\n\nTe contactaremos por WhatsApp en breve.`);
+
+    cart = [];
+    updateCart();
+    cartModal.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - vasookie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        section {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #007bff;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>vasookie- Tu Empresa de Confianza</h1>
+    </header>
+    
+<section>
+    <h2>Sobre Nosotros</h2>
+    <p>¡Bienvenido a vasookie! Somos una empresa mexicana dedicada a [describe aquí el giro de la empresa, ej: ofrecer servicios de transporte, productos artesanales o consultoría]. Fundada en [año, ej: 2024], nuestra misión es proporcionar soluciones innovadoras y de alta calidad a nuestros clientes, con un enfoque en la excelencia y el compromiso ético.</p>
+    
+    <h3>Nuestra Historia</h3>
+    <p>vasookie comenzó como una pequeña iniciativa en la Ciudad de México, inspirada en [inspiración, ej: la tradición mexicana y el espíritu emprendedor]. A lo largo de los años, hemos crecido gracias al apoyo de nuestra comunidad y al dedicación de nuestro equipo. Hoy en día, contamos con [número, ej: 50] empleados apasionados y operamos en [áreas, ej: todo el territorio nacional].</p>
+    
+    <h3>Nuestra Misión</h3>
+    <p>Proporcionar [servicios/productos] excepcionales que superen las expectativas de nuestros clientes, fomentando la sostenibilidad y el crecimiento mutuo.</p>
+    
+    <h3>Nuestra Visión</h3>
+    <p>Ser líderes en [industria, ej: el sector de licores artesanales] en México y expandirnos internacionalmente, manteniendo nuestros valores de integridad y innovación.</p>
+    
+
+   <h3>Nuestros Valores</h3>
+    <ul>
+        <li>Integridad: Actuamos con honestidad en todo momento.</li>
+        <li>Innovación: Buscamos constantemente mejorar y adaptarnos.</li>
+        <li>Compromiso: Con nuestros clientes, empleados y la comunidad.</li>
+        <li>Calidad: Solo lo mejor para ti.</li>
+    </ul>
+    
+    <h3>Equipo</h3>
+    <p>Nuestro equipo está compuesto por profesionales expertos en [áreas, ej: logística, diseño y ventas]. ¡Estamos aquí para servirte!</p>
+     <div class="product-grid">
+    <div class="product-image">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwxTUNSK1Z4v3UOlkUqf8x8QTbTcNO1uDggw&s" 
+           alt="Vasookie vaso de galleta chocolate chip">
+
+
+
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzIjzEFBQfUo_PxaSUahgNfAUPQSx4lrLc8Q&s" 
+           alt="Vasookie lleno de leche y chocolate chip">
+
+
+    </div>
+
+</section></body>
+</html>
+
